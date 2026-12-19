@@ -23,7 +23,7 @@ router.post("/logout", logout);
 
 router.get("/profile/:id", isAuthenticated, getProfile);
 
-router.put("/profile", isAuthenticated,
+router.put("/profile/edit", isAuthenticated,
     upload.single("profilePicture"), editProfile);
 
 router.post("/follow/:id", isAuthenticated, followorUnfollowUser);

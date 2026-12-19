@@ -4,12 +4,14 @@ import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import connectDB from "./utils/db.js";
 import userRoutes from "./routes/user.routes.js";
+import postRoutes from  "./routes/post.routes.js";
 dotenv.config();
 connectDB();
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
 app.use("/api/v1/users", userRoutes);
+app.use("/api/v1/posts", postRoutes);
 const corsOptions = {
   origin: "http://localhost:5173",
   credentials: true,
